@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -83,12 +84,15 @@ public class EnumProcessor {
     }
 
     private static Function<FieldInfo, String> nameTranslator(AnnotationScannerContext context, ClassInfo enumKlazz) {
-        return Optional.<Type> ofNullable(context.annotations().getAnnotationValue(enumKlazz, ENUM_NAMING, PROP_VALUE))
+        UnaryOperator<String> nameStrategy = Optional
+                .<Type> ofNullable(context.annotations().getAnnotationValue(enumKlazz, ENUM_NAMING, PROP_VALUE))
                 .map(namingClass -> namingClass.name().toString())
+                .or(() -> Optional.ofNullable(context.getConfig().enumNamingStrategy()))
                 .map(namingClass -> PropertyNamingStrategyFactory.getStrategy(namingClass, context.getClassLoader()))
-                .<Function<FieldInfo, String>> map(nameStrategy -> fieldInfo -> nameStrategy.apply(fieldInfo.name()))
-                .orElse(fieldInfo -> Optional
-                        .<String> ofNullable(context.annotations().getAnnotationValue(fieldInfo, JSON_PROPERTY, PROP_VALUE))
-                        .orElseGet(fieldInfo::name));
+                .orElse(UnaryOperator.identity());
+
+        return fieldInfo -> Optional
+                .<String> ofNullable(context.annotations().getAnnotationValue(fieldInfo, JSON_PROPERTY, PROP_VALUE))
+                .orElseGet(() -> nameStrategy.apply(fieldInfo.name()));
     }
 }
