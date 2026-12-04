@@ -19,6 +19,7 @@ jobs:
         - 17
         - 21
         - 25
+        - 27
         tck-version:
         - "4.0.2"
         - "4.1.1"
@@ -42,7 +43,7 @@ jobs:
         name: set up jdk
         with:
           distribution: 'temurin'
-          java-version: 17
+          java-version: 21
 
       - name: build with maven
         run: mvn -B -pl 'testsuite/tck' -am install -DskipTests
