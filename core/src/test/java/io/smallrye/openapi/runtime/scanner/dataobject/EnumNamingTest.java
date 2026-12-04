@@ -7,14 +7,20 @@ import org.eclipse.microprofile.openapi.models.OpenAPI;
 import org.jboss.jandex.Index;
 import org.junit.jupiter.api.Test;
 
+import io.smallrye.openapi.api.OpenApiConfig;
+import io.smallrye.openapi.api.SmallRyeOASConfig;
 import io.smallrye.openapi.runtime.scanner.IndexScannerTestBase;
 import io.smallrye.openapi.runtime.scanner.OpenApiAnnotationScanner;
 
 class EnumNamingTest extends IndexScannerTestBase {
 
     static void test(Class<?>... classes) throws Exception {
+        test(emptyConfig(), classes);
+    }
+
+    static void test(OpenApiConfig config, Class<?>... classes) throws Exception {
         Index index = indexOf(classes);
-        OpenApiAnnotationScanner scanner = new OpenApiAnnotationScanner(emptyConfig(), index);
+        OpenApiAnnotationScanner scanner = new OpenApiAnnotationScanner(config, index);
         OpenAPI result = scanner.scan();
 
         printToConsole(result);
@@ -63,6 +69,18 @@ class EnumNamingTest extends IndexScannerTestBase {
         }
 
         test(Bean.class, DaysOfWeekProperty.class);
+    }
+
+    @Test
+    void testEnumNamingStrategyFromConfig() throws Exception {
+        @Schema(name = "Bean")
+        class Bean {
+            @SuppressWarnings("unused")
+            Set<DaysOfWeekConfig> days;
+        }
+
+        test(dynamicConfig(SmallRyeOASConfig.SMALLRYE_ENUM_NAMING_STRATEGY, CapitalizedNaming.class.getName()),
+                Bean.class, DaysOfWeekConfig.class);
     }
 
     @Schema(name = "DaysOfWeek")
@@ -115,6 +133,24 @@ class EnumNamingTest extends IndexScannerTestBase {
         @Override
         public String convertEnumToExternalName(String enumName) {
             return DaysOfWeekStrategy.valueOf(enumName).displayName;
+        }
+    }
+
+    @Schema(name = "DaysOfWeek")
+    enum DaysOfWeekConfig {
+        MONDAY,
+        TUESDAY,
+        WEDNESDAY,
+        THURSDAY,
+        FRIDAY,
+        SATURDAY,
+        SUNDAY
+    }
+
+    public static class CapitalizedNaming implements com.fasterxml.jackson.databind.EnumNamingStrategy {
+        @Override
+        public String convertEnumToExternalName(String enumName) {
+            return enumName.charAt(0) + enumName.substring(1).toLowerCase();
         }
     }
 

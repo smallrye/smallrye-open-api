@@ -56,6 +56,15 @@ Define a naming strategy to be used globally for all schema properties. Set to o
 * A fully-qualified class name of an implementation of a JSON-B property naming strategy (`jakarta.json.bind.config.PropertyNamingStrategy` or `javax.json.bind.config.PropertyNamingStrategy`)
 * A fully-qualified class name of an implementation of a Jackson property naming strategy base class (`com.fasterxml.jackson.databind.PropertyNamingStrategies.NamingBase`). Only the `translate` method is utilized.
 
+[#enum-naming-strategy]
+==== Enum Naming Strategy
+
+[source%nowrap]
+----
+mp.openapi.extensions.smallrye.enum-naming-strategy
+----
+Define a naming strategy to be used globally for the values of all enum schemas. Set to the fully-qualified class name of an implementation of a Jackson enum naming strategy (`com.fasterxml.jackson.databind.EnumNamingStrategy`) with a public no-argument constructor. Only the `convertEnumToExternalName` method is utilized. Enums annotated with `@EnumNaming` use the strategy from the annotation, and constants annotated with `@JsonProperty` keep their explicit name.
+
 [#remove-unused-components]
 ==== Remove Unused Components (4.3.0)
 

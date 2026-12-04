@@ -221,6 +221,10 @@ public interface OpenApiConfig {
         return getConfigValue(SmallRyeOASConfig.SMALLRYE_PROPERTY_NAMING_STRATEGY, String.class, () -> JsonbConstants.IDENTITY);
     }
 
+    default String enumNamingStrategy() {
+        return getConfigValue(SmallRyeOASConfig.SMALLRYE_ENUM_NAMING_STRATEGY, String.class, () -> null);
+    }
+
     default boolean sortedPropertiesEnable() {
         return getConfigValue(SmallRyeOASConfig.SMALLRYE_SORTED_PROPERTIES_ENABLE, Boolean.class, () -> Boolean.FALSE);
     }
