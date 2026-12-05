@@ -489,7 +489,7 @@ public interface AnnotationScanner {
 
         final Type returnType = context.getResourceTypeResolver().resolve(method.returnType());
         final boolean internalResponse = isScannerInternalResponse(returnType, context, method);
-        final int status = getDefaultStatus(method);
+        final int status = getDefaultStatusForRestMethod(method, operation);
         final String code;
         final String description;
 
@@ -611,6 +611,19 @@ public interface AnnotationScanner {
                 schema.addAllOf(anyOfSchema);
             }
         }
+    }
+
+    /**
+     * Determines the default HTTP status when generating a response
+     * from a REST resource method.
+     *
+     * @param method the endpoint method
+     * @param operation the OpenAPI operation
+     * @return the derived HTTP status
+     */
+    default int getDefaultStatusForRestMethod(final MethodInfo method,
+            Operation operation) {
+        return getDefaultStatus(method);
     }
 
     /**

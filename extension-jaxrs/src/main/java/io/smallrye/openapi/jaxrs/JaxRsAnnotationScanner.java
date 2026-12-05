@@ -92,6 +92,20 @@ public class JaxRsAnnotationScanner extends AbstractAnnotationScanner {
     }
 
     @Override
+    public int getDefaultStatusForRestMethod(final MethodInfo method,
+            Operation operation) {
+        if (method.returnType().kind() == Type.Kind.VOID
+                && isPostMethod(method)
+                && !isAsyncResponse(method)
+                && (operation.getResponses() == null
+                        || !operation.getResponses().hasAPIResponse("201"))) {
+            return 204;
+        }
+
+        return getDefaultStatus(method);
+    }
+
+    @Override
     public boolean isDeleteMethod(final MethodInfo method) {
         return context.annotations().hasAnnotation(method, JaxRsConstants.DELETE);
     }
