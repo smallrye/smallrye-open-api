@@ -3,6 +3,7 @@ package test.io.smallrye.openapi.runtime.scanner.javax;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.DELETE;
 import javax.ws.rs.GET;
+import javax.ws.rs.POST;
 import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
@@ -40,4 +41,9 @@ public class VoidAsyncResponseGenerationTestResource {
     public void deletePetAsync(@PathParam(value = "id") String id, @Suspended AsyncResponse response) {
     }
 
+    @SuppressWarnings(value = "unused")
+    @POST
+    @Path(value = "async")
+    public void createPetAsync(@PathParam(value = "id") String id, @Suspended AsyncResponse response) {
+    }
 }
