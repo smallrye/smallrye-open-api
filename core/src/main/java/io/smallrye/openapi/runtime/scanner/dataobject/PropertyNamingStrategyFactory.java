@@ -1,6 +1,8 @@
 package io.smallrye.openapi.runtime.scanner.dataobject;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +19,9 @@ public class PropertyNamingStrategyFactory {
     private static final String JACKSON_TRANSLATE_ENUM = "convertEnumToExternalName";
     private static final List<String> knownMethods = Arrays.asList(JSONB_TRANSLATE_NAME, JACKSON_TRANSLATE,
             JACKSON_TRANSLATE_ENUM);
+    private static final String JACKSON3_NAME_FOR_FIELD = "nameForField";
+    private static final List<String> jackson3Methods = Arrays.asList(JACKSON3_NAME_FOR_FIELD, JACKSON_TRANSLATE_ENUM);
+    private static final String JACKSON_INSTANCE = "INSTANCE";
     private static final Map<String, UnaryOperator<String>> STRATEGY_CACHE = new ConcurrentHashMap<>();
 
     private PropertyNamingStrategyFactory() {
@@ -48,7 +53,7 @@ public class PropertyNamingStrategyFactory {
 
                 try {
                     strategyType = loader.loadClass(configValue);
-                    strategy = strategyType.getConstructor().newInstance();
+                    strategy = newInstance(strategyType);
                 } catch (Exception e) {
                     throw DataObjectMessages.msg.invalidPropertyNamingStrategyWithCause(configValue, e);
                 }
@@ -64,8 +69,48 @@ public class PropertyNamingStrategyFactory {
                             }
                         })
                         .findFirst()
+                        .or(() -> Arrays.stream(strategyType.getMethods())
+                                .filter(PropertyNamingStrategyFactory::isJackson3Translator)
+                                .map(method -> (UnaryOperator<String>) propertyName -> {
+                                    try {
+                                        return (String) method.invoke(strategy, null, null, propertyName);
+                                    } catch (Exception e) {
+                                        throw DataObjectMessages.msg.invalidPropertyNamingStrategyWithCause(configValue, e);
+                                    }
+                                })
+                                .findFirst())
                         .orElseThrow(() -> DataObjectMessages.msg.invalidPropertyNamingStrategy(configValue));
         }
+    }
+
+    private static Object newInstance(Class<?> strategyType) throws ReflectiveOperationException {
+        try {
+            return strategyType.getConstructor().newInstance();
+        } catch (NoSuchMethodException e) {
+            // Jackson 3 built-in enum naming strategies (e.g. `tools.jackson.databind.EnumNamingStrategies$UpperCamelCaseStrategy`)
+            // have a protected constructor and only expose a public static `INSTANCE` singleton
+            Field instance = strategyType.getField(JACKSON_INSTANCE);
+            if (Modifier.isStatic(instance.getModifiers()) && strategyType.isAssignableFrom(instance.getType())) {
+                return instance.get(null);
+            }
+            throw e;
+        }
+    }
+
+    /**
+     * Jackson 3 naming strategies do not expose a public single-argument translation
+     * method. Instead, use the public methods taking the mapper configuration and
+     * annotated member/class (both unused by the built-in strategies) along with the name.
+     */
+    private static boolean isJackson3Translator(Method method) {
+        if (!String.class.equals(method.getReturnType())) {
+            return false;
+        }
+        if (method.getParameterCount() != 3 || !jackson3Methods.contains(method.getName())) {
+            return false;
+        }
+
+        return String.class.equals(method.getParameterTypes()[2]);
     }
 
     private static boolean isStringUnaryOperator(Method method) {

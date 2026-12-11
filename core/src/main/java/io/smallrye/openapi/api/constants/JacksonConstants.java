@@ -1,5 +1,8 @@
 package io.smallrye.openapi.api.constants;
 
+import java.util.Arrays;
+import java.util.List;
+
 import org.jboss.jandex.DotName;
 
 /**
@@ -26,10 +29,12 @@ public class JacksonConstants {
             .createSimple("com.fasterxml.jackson.annotation.JsonValue");
     public static final DotName JSON_VIEW = DotName
             .createSimple("com.fasterxml.jackson.annotation.JsonView");
-    public static final DotName JSON_NAMING = DotName
-            .createSimple("com.fasterxml.jackson.databind.annotation.JsonNaming");
-    public static final DotName ENUM_NAMING = DotName
-            .createSimple("com.fasterxml.jackson.databind.annotation.EnumNaming");
+    public static final List<DotName> JSON_NAMING = Arrays.asList(
+            DotName.createSimple("com.fasterxml.jackson.databind.annotation.JsonNaming"),
+            DotName.createSimple("tools.jackson.databind.annotation.JsonNaming"));
+    public static final List<DotName> ENUM_NAMING = Arrays.asList(
+            DotName.createSimple("com.fasterxml.jackson.databind.annotation.EnumNaming"),
+            DotName.createSimple("tools.jackson.databind.annotation.EnumNaming"));
 
     public static final String PROP_VALUE = "value";
     public static final String PROP_ACCESS = "access";
