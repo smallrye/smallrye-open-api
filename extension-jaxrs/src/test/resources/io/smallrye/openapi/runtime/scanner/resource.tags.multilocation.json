@@ -40,8 +40,8 @@
           }
         },
         "responses" : {
-          "201" : {
-            "description" : "Created"
+          "204": {
+            "description": "No Content"
           }
         }
       },
@@ -92,8 +92,8 @@
           }
         },
         "responses" : {
-          "201" : {
-            "description" : "Created"
+          "204": {
+            "description": "No Content"
           }
         }
       },
