@@ -35,9 +35,9 @@ jobs:
         - ubuntu-latest
         - windows-latest
         java:
-        - 17
         - 21
         - 25
+        - 27
     runs-on: ${{ matrix.os }}
     name: build with jdk ${{matrix.java}} (${{ matrix.os }}) 
 
@@ -63,7 +63,7 @@ jobs:
 
         # Test Jackson 3 and collect coverage information only for analysis
       - name: test Jackson 3 processing
-        if: ${{ matrix.java == '17' && matrix.os == 'ubuntu-latest' }}
+        if: ${{ matrix.java == '21' && matrix.os == 'ubuntu-latest' }}
         run: mvn -B verify -Pcoverage,jackson3
 
       ## Store information about the build context for Sonar scan in separate job
@@ -79,7 +79,7 @@ jobs:
 
       ## Attach target directories for safe Sonar scan in separate job
       - name: Attach Build Output
-        if: ${{ matrix.java == '17' && matrix.os == 'ubuntu-latest' }}
+        if: ${{ matrix.java == '21' && matrix.os == 'ubuntu-latest' }}
         uses: actions/upload-artifact@v7
         with:
           name: target
@@ -112,6 +112,7 @@ jobs:
         - 17
         - 21
         - 25
+        - 27
         tck-version:
         - "4.0.2"
         - "4.1.1"
@@ -145,7 +146,7 @@ jobs:
         name: set up jdk
         with:
           distribution: 'temurin'
-          java-version: 17
+          java-version: 21
 
       - name: build with maven
         run: mvn -B install -pl 'testsuite/tck' -am -DskipTests
