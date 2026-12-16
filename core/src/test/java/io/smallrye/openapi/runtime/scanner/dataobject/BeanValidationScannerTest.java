@@ -91,27 +91,34 @@ class BeanValidationScannerTest extends IndexScannerTestBase {
     }
 
     @Test
-    void testJavaxNullSchemaIgnored() {
+    void testJavaxUntypedSchemaWithoutConstraints() {
         testTarget.applyConstraints(javaxTargetClass,
                 proxySchema(schema, methodsInvoked),
                 null,
                 null);
 
-        assertArrayEquals(new String[] { "getType" },
+        assertArrayEquals(new String[] { "getType", "getRef" },
                 methodsInvoked.toArray(),
                 "Unexpected methods were invoked");
     }
 
     @Test
-    void testJakartaNullSchemaIgnored() {
+    void testJakartaUntypedSchemaWithoutConstraints() {
         testTarget.applyConstraints(jakartaTargetClass,
                 proxySchema(schema, methodsInvoked),
                 null,
                 null);
 
-        assertArrayEquals(new String[] { "getType" },
+        assertArrayEquals(new String[] { "getType", "getRef" },
                 methodsInvoked.toArray(),
                 "Unexpected methods were invoked");
+    }
+
+    @Test
+    void testNotNullOnReferenceWithoutTypeIsIgnored() {
+        schema.setRef("#/components/schemas/Anything");
+        testTarget.applyConstraints(jakartaTargetClass.field("stringNotBlankNotNull"), schema, "value",
+                requirementHandlerFail());
     }
 
     @Test
