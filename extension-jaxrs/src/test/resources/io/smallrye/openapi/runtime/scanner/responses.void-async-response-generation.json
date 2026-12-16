@@ -51,6 +51,23 @@
       }
     },
     "/pets/{id}/async": {
+      "post": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      },
       "delete": {
         "parameters": [
           {

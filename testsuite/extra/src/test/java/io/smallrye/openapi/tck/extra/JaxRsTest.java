@@ -48,9 +48,9 @@ public class JaxRsTest extends ExtraSuiteTestBase<JaxRsTest.JaxRsTestArquillian>
 
         @RunAsClient
         @Test(dataProvider = "formatProvider")
-        public void test201Response(String type) {
+        public void test204PostResponse(String type) {
             ValidatableResponse vr = this.callEndpoint(type);
-            vr.body("paths.'/jaxrs/widgets'.post.responses.'201'.description", equalTo("Created"));
+            vr.body("paths.'/jaxrs/widgets'.post.responses.'204'.description", equalTo("No Content"));
         }
 
         @RunAsClient

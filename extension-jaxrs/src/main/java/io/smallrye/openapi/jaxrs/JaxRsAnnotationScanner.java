@@ -91,6 +91,40 @@ public class JaxRsAnnotationScanner extends AbstractAnnotationScanner {
         return context.annotations().hasAnnotation(method, JaxRsConstants.POST);
     }
 
+    /**
+     * Jakarta REST specifies that a resource method returning void results in a
+     * 204 (No Content) response, including for POST. Asynchronous (suspended)
+     * methods are excluded since the response is supplied by the AsyncResponse.
+     */
+    @Override
+    public int getDefaultStatus(final MethodInfo method) {
+        if (isVoidResponse(method) && isPostMethod(method) && !isAsyncResponse(method)) {
+            return 204;
+        }
+
+        return super.getDefaultStatus(method);
+    }
+
+    /**
+     * Prior releases generated 201 for void POST methods. When the application
+     * explicitly declares a 201 response, do not additionally generate a 204.
+     */
+    @Override
+    public boolean generateResponse(String status, Operation operation) {
+        if ("204".equals(status) && operation.getResponses() != null) {
+            APIResponse response = operation.getResponses().getAPIResponse("201");
+
+            if (response != null) {
+                if (response.getDescription() == null && response.getRef() == null) {
+                    response.setDescription(getReasonPhrase(201));
+                }
+                return false;
+            }
+        }
+
+        return super.generateResponse(status, operation);
+    }
+
     @Override
     public boolean isDeleteMethod(final MethodInfo method) {
         return context.annotations().hasAnnotation(method, JaxRsConstants.DELETE);

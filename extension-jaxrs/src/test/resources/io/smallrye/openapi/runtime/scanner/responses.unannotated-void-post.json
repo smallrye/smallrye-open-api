@@ -1,0 +1,14 @@
+{
+  "openapi": "3.1.0",
+  "paths": {
+    "/hello": {
+      "post": {
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    }
+  }
+}

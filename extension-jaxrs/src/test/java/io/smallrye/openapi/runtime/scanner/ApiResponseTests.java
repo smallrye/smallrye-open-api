@@ -117,6 +117,79 @@ class ApiResponseTests extends IndexScannerTestBase {
     }
 
     @Test
+    void testJakartaUnannotatedVoidPostResponse() throws IOException, JSONException {
+        @jakarta.ws.rs.Path("/hello")
+        class Resource {
+
+            @jakarta.ws.rs.POST
+            public void withoutBody() {
+            }
+        }
+
+        assertJsonEquals("responses.unannotated-void-post.json",
+                Resource.class);
+    }
+
+    @Test
+    void testJavaxUnannotatedVoidPostResponse() throws IOException, JSONException {
+        @javax.ws.rs.Path("/hello")
+        class Resource {
+
+            @javax.ws.rs.POST
+            public void withoutBody() {
+            }
+        }
+
+        assertJsonEquals("responses.unannotated-void-post.json",
+                Resource.class);
+    }
+
+    @Test
+    void testUniVoidPostResponse() throws IOException, JSONException {
+        @jakarta.ws.rs.Path("/hello")
+        class Resource {
+
+            @jakarta.ws.rs.POST
+            public io.smallrye.mutiny.Uni<Void> withoutBody() {
+                return null;
+            }
+        }
+
+        assertJsonEquals("responses.unannotated-void-post.json",
+                Resource.class);
+    }
+
+    @Test
+    void testCompletionStageVoidPostResponse() throws IOException, JSONException {
+        @jakarta.ws.rs.Path("/hello")
+        class Resource {
+
+            @jakarta.ws.rs.POST
+            public java.util.concurrent.CompletionStage<Void> withoutBody() {
+                return null;
+            }
+        }
+
+        assertJsonEquals("responses.unannotated-void-post.json",
+                Resource.class);
+    }
+
+    @Test
+    void testVoidPostResponseSchemaDefault() throws IOException, JSONException {
+        @jakarta.ws.rs.Path("/hello")
+        class Resource {
+
+            @jakarta.ws.rs.POST
+            @APIResponseSchema(value = void.class)
+            public void withoutBody() {
+            }
+        }
+
+        assertJsonEquals("responses.void-post-schema-default.json",
+                Resource.class);
+    }
+
+    @Test
     void testJavaxVoidNonPostResponseGeneration() throws IOException, JSONException {
         assertJsonEquals("responses.void-nonpost-response-generation.json",
                 test.io.smallrye.openapi.runtime.scanner.javax.VoidNonPostResponseGenerationTestResource.class);

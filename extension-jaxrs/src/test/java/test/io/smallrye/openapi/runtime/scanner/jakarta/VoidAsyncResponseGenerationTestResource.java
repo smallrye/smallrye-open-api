@@ -3,6 +3,7 @@ package test.io.smallrye.openapi.runtime.scanner.jakarta;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -40,4 +41,9 @@ public class VoidAsyncResponseGenerationTestResource {
     public void deletePetAsync(@PathParam(value = "id") String id, @Suspended AsyncResponse response) {
     }
 
+    @SuppressWarnings(value = "unused")
+    @POST
+    @Path(value = "async")
+    public void createPetAsync(@PathParam(value = "id") String id, @Suspended AsyncResponse response) {
+    }
 }

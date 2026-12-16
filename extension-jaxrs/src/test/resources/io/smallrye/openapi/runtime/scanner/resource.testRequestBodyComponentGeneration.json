@@ -18,8 +18,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -30,8 +30,8 @@
           "$ref": "#/components/requestBodies/test"
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -49,8 +49,8 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -68,8 +68,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -87,8 +87,8 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "204": {
+            "description": "No Content"
           }
         }
       }

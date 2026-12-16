@@ -614,13 +614,23 @@ public interface AnnotationScanner {
     }
 
     /**
-     * Derives a default HTTP status code for the provided REST endpoint implementation
-     * method using the rules defined by {@literal @}APIResponseSchema#responseCode().
+     * Derives the default HTTP status code used when generating a response from
+     * the provided REST endpoint implementation method. Scanners may override
+     * this to apply framework-specific rules. The default implementation uses
+     * the rules defined by {@literal @}APIResponseSchema#responseCode().
      *
      * @param method the endpoint method
      * @return the derived HTTP status
      */
     default int getDefaultStatus(final MethodInfo method) {
+        return getResponseSchemaDefaultStatus(method);
+    }
+
+    /**
+     * Derives a default HTTP status code for the provided REST endpoint implementation
+     * method using the rules defined by {@literal @}APIResponseSchema#responseCode().
+     */
+    private int getResponseSchemaDefaultStatus(final MethodInfo method) {
         final int status;
 
         if (isVoidResponse(method)) {
@@ -737,7 +747,7 @@ public interface AnnotationScanner {
         if (responseCode != null && responseCode.matches("\\d{3}")) {
             status = Integer.parseInt(responseCode);
         } else {
-            status = getDefaultStatus(method);
+            status = getResponseSchemaDefaultStatus(method);
             responseCode = String.valueOf(status);
         }
 
