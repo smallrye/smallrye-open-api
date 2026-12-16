@@ -83,6 +83,30 @@ class EnumNamingTest extends IndexScannerTestBase {
                 Bean.class, DaysOfWeekConfig.class);
     }
 
+    @Test
+    void testJackson3EnumNamingStrategy() throws Exception {
+        @Schema(name = "Bean")
+        class Bean {
+            @SuppressWarnings("unused")
+            Set<DaysOfWeekJackson3Strategy> days;
+        }
+
+        test(Bean.class, DaysOfWeekJackson3Strategy.class);
+    }
+
+    @Test
+    void testJackson3EnumNamingStrategyFromConfig() throws Exception {
+        @Schema(name = "Bean")
+        class Bean {
+            @SuppressWarnings("unused")
+            Set<DaysOfWeekConfig> days;
+        }
+
+        test(dynamicConfig(SmallRyeOASConfig.SMALLRYE_ENUM_NAMING_STRATEGY,
+                tools.jackson.databind.EnumNamingStrategies.UpperCamelCaseStrategy.class.getName()),
+                Bean.class, DaysOfWeekConfig.class);
+    }
+
     @Schema(name = "DaysOfWeek")
     enum DaysOfWeekDefault {
         Monday,
@@ -134,6 +158,18 @@ class EnumNamingTest extends IndexScannerTestBase {
         public String convertEnumToExternalName(String enumName) {
             return DaysOfWeekStrategy.valueOf(enumName).displayName;
         }
+    }
+
+    @Schema(name = "DaysOfWeek")
+    @tools.jackson.databind.annotation.EnumNaming(tools.jackson.databind.EnumNamingStrategies.UpperCamelCaseStrategy.class)
+    enum DaysOfWeekJackson3Strategy {
+        MONDAY,
+        TUESDAY,
+        WEDNESDAY,
+        THURSDAY,
+        FRIDAY,
+        SATURDAY,
+        SUNDAY
     }
 
     @Schema(name = "DaysOfWeek")

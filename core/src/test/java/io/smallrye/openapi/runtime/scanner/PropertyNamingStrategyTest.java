@@ -51,6 +51,14 @@ class PropertyNamingStrategyTest extends IndexScannerTestBase {
     }
 
     @Test
+    void testJackson3NamingOverridesConfig() throws Exception {
+        OpenAPI result = scan(config(SmallRyeOASConfig.SMALLRYE_PROPERTY_NAMING_STRATEGY,
+                "tools.jackson.databind.PropertyNamingStrategies$SnakeCaseStrategy"),
+                NameStrategyKebabJackson3.class);
+        assertJsonEquals("components.schemas.name-strategy-kebab.json", result);
+    }
+
+    @Test
     void testInvalidNamingStrategyClass() {
         Config config = config(SmallRyeOASConfig.SMALLRYE_PROPERTY_NAMING_STRATEGY,
                 "com.fasterxml.jackson.databind.PropertyNamingStrategies$InvalidStrategy");
@@ -118,6 +126,13 @@ class PropertyNamingStrategyTest extends IndexScannerTestBase {
     @Schema
     @JsonNaming(value = com.fasterxml.jackson.databind.PropertyNamingStrategies.KebabCaseStrategy.class)
     static class NameStrategyKebab {
+        String simpleStringOne;
+        Integer anotherField;
+    }
+
+    @Schema(name = "NameStrategyKebab")
+    @tools.jackson.databind.annotation.JsonNaming(tools.jackson.databind.PropertyNamingStrategies.KebabCaseStrategy.class)
+    static class NameStrategyKebabJackson3 {
         String simpleStringOne;
         Integer anotherField;
     }
