@@ -48,6 +48,39 @@ class OpenApiDataObjectScannerTest {
         assertEquals(itemFormat, out.getItems().getFormat());
     }
 
+    static class Person {
+        public String name;
+    }
+
+    static class Company {
+        public String registration;
+    }
+
+    static class Order {
+        @jakarta.validation.constraints.NotNull
+        @org.eclipse.microprofile.openapi.annotations.media.Schema(oneOf = { Person.class, Company.class })
+        public Object customer;
+
+        @jakarta.validation.constraints.NotNull
+        @org.eclipse.microprofile.openapi.annotations.media.Schema(oneOf = { Person.class, Company.class }, required = false)
+        public Object contact;
+
+        @org.eclipse.microprofile.openapi.annotations.media.Schema(oneOf = { Person.class, Company.class })
+        public Object recipient;
+    }
+
+    @Test
+    void testNotNullOnComposedPropertyWithoutType() throws IOException {
+        IndexView index = Index.of(Order.class, Person.class, Company.class);
+        AnnotationScannerContext context = new AnnotationScannerContext(index, Thread.currentThread().getContextClassLoader(),
+                IndexScannerTestBase.emptyConfig());
+        Schema order = OpenApiDataObjectScanner.process(context, Type.create(DotName.createSimple(Order.class), Kind.CLASS));
+        Schema customer = order.getProperties().get("customer");
+        assertNull(customer.getType());
+        assertEquals(2, customer.getOneOf().size());
+        assertEquals(singletonList("customer"), order.getRequired());
+    }
+
     @Test
     void testNoSelfReferencingRegardlessOfScanOrder() throws IOException {
         // one way to trigger issue 1565 (self-referencing) was to have a

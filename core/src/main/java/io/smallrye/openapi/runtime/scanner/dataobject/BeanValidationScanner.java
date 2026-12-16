@@ -170,11 +170,13 @@ public class BeanValidationScanner {
 
         List<SchemaType> schemaTypes = schema.getType();
 
-        /*
-         * The type be set. Attributes set in this function are not application
-         * to $ref type schemas.
-         */
-        if (schemaTypes == null || schemaTypes.isEmpty() || schema.getRef() != null) {
+        if (schema.getRef() != null) {
+            return;
+        }
+
+        // A composed schema may have no type, but its parent can still require the property.
+        notNull(target, propertyKey, handler);
+        if (schemaTypes == null || schemaTypes.isEmpty()) {
             return;
         }
 
@@ -256,7 +258,6 @@ public class BeanValidationScanner {
         pattern(target, schema);
         digitsString(target, schema);
         notBlank(target, schema, propertyKey, handler);
-        notNull(target, propertyKey, handler);
         nullableKotlin(target, schema);
         requiredJackson(target, propertyKey, handler);
         requiredKotlinSerialization(target, propertyKey, handler);
@@ -268,7 +269,6 @@ public class BeanValidationScanner {
             Schema schema,
             String propertyKey,
             RequirementHandler handler) {
-        notNull(target, propertyKey, handler);
         nullableKotlin(target, schema);
         requiredJackson(target, propertyKey, handler);
         requiredKotlinSerialization(target, propertyKey, handler);
@@ -280,7 +280,6 @@ public class BeanValidationScanner {
             Schema schema,
             String propertyKey,
             RequirementHandler handler) {
-        notNull(target, propertyKey, handler);
         nullableKotlin(target, schema);
         requiredJackson(target, propertyKey, handler);
         requiredKotlinSerialization(target, propertyKey, handler);
@@ -299,7 +298,6 @@ public class BeanValidationScanner {
         min(target, schema);
         negative(target, schema);
         negativeOrZero(target, schema);
-        notNull(target, propertyKey, handler);
         nullableKotlin(target, schema);
         requiredJackson(target, propertyKey, handler);
         requiredKotlinSerialization(target, propertyKey, handler);
@@ -311,7 +309,6 @@ public class BeanValidationScanner {
             Schema schema,
             String propertyKey,
             RequirementHandler handler) {
-        notNull(target, propertyKey, handler);
         nullableKotlin(target, schema);
         requiredJackson(target, propertyKey, handler);
         requiredKotlinSerialization(target, propertyKey, handler);
