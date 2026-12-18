@@ -35,8 +35,6 @@
         <version.maven-resources-plugin>3.3.1</version.maven-resources-plugin>
         <version.quarkus>4.0.2</version.quarkus>
         <version.testng>7.12.0</version.testng>
-        <version.arquillian.jetty>2.0.1.Final</version.arquillian.jetty>
-        <version.jetty>12.0.0</version.jetty>
         <version.resteasy>7.0.7.Final</version.resteasy>
         <version.weld.core>5.1.2.Final</version.weld.core>
 
@@ -250,13 +248,6 @@
             </dependency>
 
             <!-- TCK -->
-            <dependency>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-bom</artifactId>
-                <version>${version.jetty}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
             <dependency>
                 <groupId>org.jboss.resteasy</groupId>
                 <artifactId>resteasy-bom</artifactId>

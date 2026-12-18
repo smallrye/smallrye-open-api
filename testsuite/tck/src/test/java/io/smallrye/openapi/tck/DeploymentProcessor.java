@@ -50,7 +50,7 @@ public class DeploymentProcessor {
                     new StringAsset("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
                             "<!DOCTYPE Configure PUBLIC \"-//Jetty//Configure//EN\" \"http://www.eclipse" +
                             ".org/jetty/configure.dtd\">\n" +
-                            "<Configure class=\"org.eclipse.jetty.webapp.WebAppContext\">\n" +
+                            "<Configure class=\"" + System.getProperty("jetty.webapp.context") + "\">\n" +
                             "    <Set name=\"contextPath\">/" + war.getName() + "</Set>\n" +
                             "</Configure>\n"),
                     ArchivePaths.create("jetty-web.xml"));

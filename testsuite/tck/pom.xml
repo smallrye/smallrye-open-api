@@ -26,6 +26,28 @@
   <artifactId>smallrye-open-api-testsuite-tck</artifactId>
   <name>SmallRye: MicroProfile OpenAPI TCK</name>
 
+  <properties>
+    <version.arquillian.jetty>2.0.1.Final</version.arquillian.jetty>
+    <!-- Defaults for Java 17+, overridden for Java 11 in the jetty11 profile below -->
+    <version.jetty>12.0.42</version.jetty>
+    <version.jetty.arquillian.artifactId>arquillian-jetty-embedded-12-ee10</version.jetty.arquillian.artifactId>
+    <version.jetty.ee.groupId>org.eclipse.jetty.ee10</version.jetty.ee.groupId>
+    <version.jetty.ee.prefix>jetty-ee10</version.jetty.ee.prefix>
+    <version.jetty.webapp.context>org.eclipse.jetty.ee10.webapp.WebAppContext</version.jetty.webapp.context>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>jetty-bom</artifactId>
+        <version>${version.jetty}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <build>
     <plugins>
       <plugin>
@@ -49,6 +71,7 @@
           <systemPropertyVariables>
             <java.util.logging.config.file>${project.build.testOutputDirectory}/logging.properties</java.util.logging.config.file>
             <test.url>http://localhost:8080</test.url>
+            <jetty.webapp.context>${version.jetty.webapp.context}</jetty.webapp.context>
             <microprofile.version>${version.eclipse.microprofile.openapi}</microprofile.version>
             <smallrye.version>${project.version}</smallrye.version>
             <!-- Help catch downstream issues where the default consumes is configured for JSON -->
@@ -88,7 +111,7 @@
     </dependency>
     <dependency>
       <groupId>org.jboss.arquillian.container</groupId>
-      <artifactId>arquillian-jetty-embedded-11</artifactId>
+      <artifactId>${version.jetty.arquillian.artifactId}</artifactId>
       <version>${version.arquillian.jetty}</version>
       <scope>test</scope>
       <exclusions>
@@ -118,8 +141,9 @@
     </dependency>
 
     <dependency>
-      <groupId>org.eclipse.jetty</groupId>
-      <artifactId>jetty-webapp</artifactId>
+      <groupId>${version.jetty.ee.groupId}</groupId>
+      <artifactId>${version.jetty.ee.prefix}-webapp</artifactId>
+      <version>${version.jetty}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -128,13 +152,15 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>org.eclipse.jetty</groupId>
-      <artifactId>jetty-annotations</artifactId>
+      <groupId>${version.jetty.ee.groupId}</groupId>
+      <artifactId>${version.jetty.ee.prefix}-annotations</artifactId>
+      <version>${version.jetty}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>org.eclipse.jetty</groupId>
-      <artifactId>jetty-plus</artifactId>
+      <groupId>${version.jetty.ee.groupId}</groupId>
+      <artifactId>${version.jetty.ee.prefix}-plus</artifactId>
+      <version>${version.jetty}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -155,6 +181,20 @@
   </dependencies>
 
   <profiles>
+    <profile>
+      <!-- Jetty 12 requires Java 17+; keep running the TCK on Java 11 with Jetty 11 -->
+      <id>jetty11</id>
+      <activation>
+        <jdk>[11,17)</jdk>
+      </activation>
+      <properties>
+        <version.jetty>11.0.24</version.jetty>
+        <version.jetty.arquillian.artifactId>arquillian-jetty-embedded-11</version.jetty.arquillian.artifactId>
+        <version.jetty.ee.groupId>org.eclipse.jetty</version.jetty.ee.groupId>
+        <version.jetty.ee.prefix>jetty</version.jetty.ee.prefix>
+        <version.jetty.webapp.context>org.eclipse.jetty.webapp.WebAppContext</version.jetty.webapp.context>
+      </properties>
+    </profile>
     <profile>
       <id>coverage</id>
       <properties>
