@@ -30,10 +30,10 @@
     <version.arquillian.jetty>2.0.1.Final</version.arquillian.jetty>
     <!-- Defaults for Java 17+, overridden for Java 11 in the jetty11 profile below -->
     <version.jetty>12.1.16</version.jetty>
-    <version.jetty.arquillian.artifactId>arquillian-jetty-embedded-12-ee10</version.jetty.arquillian.artifactId>
-    <version.jetty.ee.groupId>org.eclipse.jetty.ee10</version.jetty.ee.groupId>
-    <version.jetty.ee.prefix>jetty-ee10</version.jetty.ee.prefix>
-    <version.jetty.webapp.context>org.eclipse.jetty.ee10.webapp.WebAppContext</version.jetty.webapp.context>
+    <version.jetty.arquillian.artifactId>arquillian-jetty-embedded-12-1-ee11</version.jetty.arquillian.artifactId>
+    <version.jetty.ee.groupId>org.eclipse.jetty.ee11</version.jetty.ee.groupId>
+    <version.jetty.ee.prefix>jetty-ee11</version.jetty.ee.prefix>
+    <version.jetty.webapp.context>org.eclipse.jetty.ee11.webapp.WebAppContext</version.jetty.webapp.context>
   </properties>
 
   <dependencyManagement>
@@ -44,6 +44,15 @@
         <version>${version.jetty}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+      <dependency>
+        <!--
+          Jetty ee11 requires Servlet 6.1, but the Arquillian container brings in 6.0.0.
+          Only managed (not added): on Java 11, Jetty 11 supplies its own servlet API.
+        -->
+        <groupId>jakarta.servlet</groupId>
+        <artifactId>jakarta.servlet-api</artifactId>
+        <version>6.1.0</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
