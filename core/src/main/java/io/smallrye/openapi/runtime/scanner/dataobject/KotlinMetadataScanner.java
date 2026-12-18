@@ -17,6 +17,7 @@ import org.jboss.jandex.IndexView;
 import org.jboss.jandex.MethodInfo;
 import org.jboss.jandex.MethodParameterInfo;
 
+import io.smallrye.openapi.api.OpenApiConfig;
 import io.smallrye.openapi.api.constants.KotlinConstants;
 import io.smallrye.openapi.internal.models.media.SchemaSupport;
 import kotlinx.metadata.Attributes;
@@ -36,8 +37,18 @@ public class KotlinMetadataScanner {
     private final AtomicBoolean exceptionLogged = new AtomicBoolean(false);
     private final Map<ClassInfo, KmClass> cache;
     private final IndexView metaIndex;
+    private final boolean inferNullable;
 
     public KotlinMetadataScanner() {
+        this(true);
+    }
+
+    public KotlinMetadataScanner(OpenApiConfig config) {
+        this(config != null ? config.kotlinInferNullableEnable() : true);
+    }
+
+    public KotlinMetadataScanner(boolean inferNullable) {
+        this.inferNullable = inferNullable;
         IndexView singletonIndex = null;
         Exception iniException = null;
 
@@ -165,13 +176,13 @@ public class KotlinMetadataScanner {
             KmValueParameter param,
             String propertyKey,
             RequirementHandler handler) {
-        if (!Attributes.getDeclaresDefaultValue(param)) {
+        if (!Attributes.isNullable(param.getType()) && !Attributes.getDeclaresDefaultValue(param)) {
             handler.setRequired(target, propertyKey);
         }
     }
 
-    private static void maybeSetNullable(KmType type, Schema schema) {
-        if (Attributes.isNullable(type) && SchemaSupport.getNullable(schema) == null) {
+    private void maybeSetNullable(KmType type, Schema schema) {
+        if (inferNullable && Attributes.isNullable(type) && SchemaSupport.getNullable(schema) == null) {
             SchemaSupport.setNullable(schema, Boolean.TRUE);
         }
     }
