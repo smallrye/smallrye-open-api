@@ -4,7 +4,7 @@ class KotlinResource {
     fun greet0(
       p1: String,             // required = true;  nullable = false
       p2: String = "default", // required = false; nullable = false
-      p3: String?,            // required = true;  nullable = true
+      p3: String?,            // required = false; nullable = true
       p4: String? = null,     // required = false; nullable = true
     ): String {
         return "Hello" + p1
@@ -17,7 +17,7 @@ class KotlinResource {
     fun greet1(
       p1: String,             // required = true;  nullable = false
       p2: String = "default", // required = false; nullable = false
-      p3: String?,            // required = true;  nullable = true
+      p3: String?,            // required = false; nullable = true
       p4: String? = null,     // required = false; nullable = true
     ): String {
         return "Hello" + p1 + ", " + p2
