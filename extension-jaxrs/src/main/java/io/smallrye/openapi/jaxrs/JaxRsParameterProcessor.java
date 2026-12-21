@@ -215,6 +215,11 @@ public class JaxRsParameterProcessor extends AbstractParameterProcessor {
     }
 
     @Override
+    protected boolean implicitPrimitiveDefaults() {
+        return scannerContext.getConfig().parametersPrimitiveDefaultsEnable();
+    }
+
+    @Override
     protected String getDefaultAnnotationProperty() {
         return "value";
     }
