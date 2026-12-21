@@ -1,0 +1,153 @@
+{
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/primitives/{id}" : {
+      "get" : {
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "beanBool",
+          "in" : "query",
+          "schema" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        }, {
+          "name" : "beanRequired",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "required" : true
+        }, {
+          "name" : "bool",
+          "in" : "query",
+          "schema" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        }, {
+          "name" : "byte",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int8",
+            "default" : 0
+          }
+        }, {
+          "name" : "char",
+          "in" : "query",
+          "schema" : {
+            "type" : "string",
+            "format" : "char"
+          }
+        }, {
+          "name" : "double",
+          "in" : "query",
+          "schema" : {
+            "type" : "number",
+            "format" : "double",
+            "default" : 0.0
+          }
+        }, {
+          "name" : "explicit",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 5
+          }
+        }, {
+          "name" : "float",
+          "in" : "query",
+          "schema" : {
+            "type" : "number",
+            "format" : "float",
+            "default" : 0.0
+          }
+        }, {
+          "name" : "int",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "long",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64",
+            "default" : 0
+          }
+        }, {
+          "required" : true,
+          "name" : "requiredParam",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "schemaDefault",
+          "in" : "query",
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer",
+            "default" : 7
+          }
+        }, {
+          "name" : "short",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int16",
+            "default" : 0
+          }
+        }, {
+          "name" : "wrapper",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "X-Header",
+          "in" : "header",
+          "schema" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        }, {
+          "name" : "cookie",
+          "in" : "cookie",
+          "schema" : {
+            "type" : "number",
+            "format" : "double",
+            "default" : 0.0
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/plain" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
