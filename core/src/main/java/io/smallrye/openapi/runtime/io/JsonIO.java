@@ -77,6 +77,8 @@ public interface JsonIO<V, A extends V, O extends V, AB, OB> {
                 return new Jackson3JsonIO(config);
             case JAKARTA_JSON:
                 return new JakartaJsonIO(config);
+            case JJQ:
+                return new JqJsonIO(config);
             case AUTO:
             default:
                 for (var provider : SmallRyeOpenAPI.JsonProvider.providers()) {

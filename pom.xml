@@ -40,12 +40,14 @@
 
         <!--
           Ignore the deprecated models, test data classes, benchmarks, and APT processor (runs at compile
-          time) in test coverage calculation. Also ignore SimpleTypeTarget which is a proxy to
+          time) in test coverage calculation. Also ignore JqJsonIO, whose tests require Java 22 and are
+          skipped in the build that produces the coverage report. Also ignore SimpleTypeTarget which is a proxy to
           allow calls to Type#annotations via AnnotationTarget#annotations. The remainder of
           class has no use currently
         -->
         <sonar.coverage.exclusions>
           core/src/main/java/io/smallrye/openapi/api/models/**/*.java,
+          core/src/main/java/io/smallrye/openapi/runtime/io/JqJsonIO.java,
           core/src/main/java/io/smallrye/openapi/internal/support/SimpleTypeTarget.java,
           testsuite/data/**/*.java,
           testsuite/benchmarks/**/*.java,
