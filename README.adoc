@@ -183,6 +183,15 @@ mp.openapi.extensions.smallrye.yaml-alias-expansion.enable
 ----
 Set this boolean value to enable or disable the expansion of YAML aliases when loading a static OpenAPI file. When enabled (set to `true`), aliases encountered in the YAML will expand to the value of the YAML node having an anchor of the same name (see more about YAML https://yaml.org/spec/1.1/#id863390[anchors and aliases in the YAML 1.1 specification]). When disabled (set to `false`), aliases will not be expanded. If not set, it will default to `true`.
 
+[#kotlin-infer-nullable]
+==== Kotlin Nullable Inference
+
+[source%nowrap]
+----
+mp.openapi.extensions.smallrye.kotlin.infer-nullable.enable
+----
+Set this boolean value to enable or disable the automatic inference of `nullable: true` (or nullable types) for Kotlin nullable types (such as `String?`). When enabled (set to `true`), Kotlin nullable types will be marked as `nullable` in the OpenAPI schema. When disabled (set to `false`), Kotlin nullable types will not be automatically marked as `nullable`, allowing generated schemas to align with JSON serializers and deserializers that omit null values rather than including explicit `null` fields. Explicit `@Schema(nullable = true)` annotations will continue to be honored when this option is disabled. If not set, it will default to `true`.
+
 [#scan-profiles]
 ==== Scan Profiles
 

@@ -21,8 +21,7 @@
           "in" : "query",
           "schema" : {
             "type" : [ "string", "null" ]
-          },
-          "required" : true
+          }
         }, {
           "name" : "p4",
           "in" : "query",

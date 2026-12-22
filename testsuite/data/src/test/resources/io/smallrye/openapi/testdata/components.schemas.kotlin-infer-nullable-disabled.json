@@ -1,0 +1,43 @@
+{
+  "openapi": "3.1.0",
+  "components": {
+    "schemas": {
+      "KotlinBean": {
+        "required": [
+          "nestedCollection",
+          "requiredNullableValue"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "nestedCollection" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "array",
+              "uniqueItems" : true,
+              "items" : {
+                "type" : "number",
+                "format" : "double"
+              }
+            }
+          },
+          "actualCustomName": {
+            "type": "string"
+          },
+          "requiredNullableValue": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
