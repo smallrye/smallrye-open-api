@@ -1,0 +1,61 @@
+{
+  "openapi" : "3.1.0",
+  "components" : {
+    "schemas" : {
+      "Depot2772" : {
+        "description" : "A depot.",
+        "type" : "object",
+        "properties" : {
+          "location" : {
+            "description" : "The location of the depot.",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/Location2772"
+            }, {
+              "type" : "null"
+            } ]
+          }
+        }
+      },
+      "Location2772" : {
+        "description" : "Array of two elements: latitude and longitude, in that order.",
+        "type" : "array",
+        "items" : {
+          "type" : "number",
+          "format" : "double"
+        },
+        "maxItems" : 2,
+        "minItems" : 2,
+        "examples" : [ [ 40.5044403760272, -76.37894009358867 ] ]
+      },
+      "Plan2772" : {
+        "description" : "A plan.",
+        "type" : "object",
+        "properties" : {
+          "visits" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Visit2772"
+            }
+          },
+          "depots" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Depot2772"
+            }
+          }
+        }
+      },
+      "Visit2772" : {
+        "description" : "A visit.",
+        "type" : "object",
+        "required" : [ "location" ],
+        "properties" : {
+          "location" : {
+            "description" : "The location of this visit.",
+            "$ref" : "#/components/schemas/Location2772"
+          }
+        }
+      }
+    }
+  }
+}

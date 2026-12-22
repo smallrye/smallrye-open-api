@@ -560,6 +560,68 @@ class StandaloneSchemaScanTest extends IndexScannerTestBase {
                 Optional.class);
     }
 
+    @Schema(type = SchemaType.ARRAY, implementation = Double.class, minItems = 2, maxItems = 2, example = "[40.5044403760272, -76.37894009358867]", description = "Array of two elements: latitude and longitude, in that order.")
+    static class Location2772 {
+        public double latitude;
+        public double longitude;
+    }
+
+    @Schema(description = "A visit.")
+    static class Visit2772 {
+        @Schema(required = true, description = "The location of this visit.", implementation = Location2772.class)
+        public Location2772 location;
+    }
+
+    @Schema(description = "A depot.")
+    static class Depot2772 {
+        @Schema(nullable = true, description = "The location of the depot.", implementation = Location2772.class)
+        public Location2772 location;
+    }
+
+    @Schema(description = "A plan.")
+    static class Plan2772 {
+        public List<Visit2772> visits;
+        public List<Depot2772> depots;
+    }
+
+    @Test
+    void testIssue2772() throws Exception {
+        assertJsonEquals("components.schemas.issue-2772.json", Plan2772.class, Visit2772.class, Depot2772.class,
+                Location2772.class);
+    }
+
+    @Schema(description = "A customer object")
+    static class Customer2773 {
+        public String id;
+        public String name;
+    }
+
+    @Schema(description = "An item object")
+    static class Item2773 {
+        public String sku;
+        public int quantity;
+    }
+
+    @Schema(description = "An order.")
+    static class Order2773 {
+        @Schema(description = "The billing customer", implementation = Customer2773.class)
+        public Customer2773 billingCustomer;
+
+        @Schema(description = "The shipping customer", implementation = Customer2773.class, nullable = true)
+        public Customer2773 shippingCustomer;
+
+        @Schema(description = "The order items", implementation = Item2773[].class)
+        public List<Item2773> items;
+
+        @Schema(description = "Alternative items list", type = SchemaType.ARRAY, implementation = Item2773.class)
+        public List<Item2773> altItems;
+    }
+
+    @Test
+    void testIssue2773() throws Exception {
+        assertJsonEquals("components.schemas.issue-2773.json", Order2773.class, Customer2773.class, Item2773.class);
+    }
+
     @Target(ElementType.TYPE_USE)
     @interface TestAnno {
 
