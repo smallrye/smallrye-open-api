@@ -327,6 +327,25 @@ public class SchemaFactory {
                     .map(Collections::singletonList)
                     .orElseGet(Collections::emptyList);
 
+            if (implementation != null && !namedComponent && !declaredType.contains(Schema.SchemaType.ARRAY)
+                    && !JandexUtil.isArraySchema(context, annotation) && schema.getProperties() == null) {
+                Schema refSchema = readClassSchema(context, implementation, true);
+                if (refSchema != null && refSchema.getRef() != null) {
+                    boolean isNullable = Boolean.TRUE.equals(SchemaSupport.getNullable(schema));
+                    if (declaredType.isEmpty()) {
+                        schema.setType((List<SchemaType>) null);
+                    }
+                    if (isNullable) {
+                        Schema targetRef = OASFactory.createSchema().ref(refSchema.getRef());
+                        schema.setRef(null);
+                        schema.addAnyOf(targetRef).addAnyOf(SchemaSupport.nullSchema());
+                    } else {
+                        schema.setRef(refSchema.getRef());
+                    }
+                    return schema;
+                }
+            }
+
             schema = includeTypeSchema(context, schema, implementation, declaredType);
         }
 
@@ -347,7 +366,7 @@ public class SchemaFactory {
                     // If there is an impl class - merge the @Schema properties *onto* the schema
                     // generated from the Class so that the annotation properties override the class
                     // properties (as required by the MP+OAI spec).
-                    schema = MergeUtil.mergeObjects(implSchema, schema);
+                    schema = MergeUtil.mergeObjects(BaseModel.deepCopy(implSchema, Schema.class), schema);
                 }
             }
         }
@@ -728,7 +747,7 @@ public class SchemaFactory {
             if (schemaReferenceSupported) {
                 return schemaRegistration(context, ctype, schema);
             } else {
-                return schema;
+                return BaseModel.deepCopy(schema, Schema.class);
             }
         }
     }

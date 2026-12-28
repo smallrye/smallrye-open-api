@@ -1,0 +1,64 @@
+{
+  "openapi" : "3.1.0",
+  "components" : {
+    "schemas" : {
+      "Customer2773" : {
+        "description" : "A customer object",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Item2773" : {
+        "description" : "An item object",
+        "type" : "object",
+        "properties" : {
+          "sku" : {
+            "type" : "string"
+          },
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "Order2773" : {
+        "description" : "An order.",
+        "type" : "object",
+        "properties" : {
+          "billingCustomer" : {
+            "description" : "The billing customer",
+            "$ref" : "#/components/schemas/Customer2773"
+          },
+          "shippingCustomer" : {
+            "description" : "The shipping customer",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/Customer2773"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "items" : {
+            "description" : "The order items",
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Item2773"
+            }
+          },
+          "altItems" : {
+            "description" : "Alternative items list",
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Item2773"
+            }
+          }
+        }
+      }
+    }
+  }
+}
