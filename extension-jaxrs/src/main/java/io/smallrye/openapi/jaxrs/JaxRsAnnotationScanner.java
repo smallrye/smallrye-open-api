@@ -333,7 +333,7 @@ public class JaxRsAnnotationScanner extends AbstractAnnotationScanner {
                 }
             }
 
-            if (resourceCount == 0 && context.annotations().hasAnnotation(methodInfo, JaxRsConstants.PATH)) {
+            if (resourceCount == 0 && isSubResourceLocatorMethod(methodInfo, methods)) {
                 processSubResource(resourceClass, methodInfo, openApi, locatorPathParameters, tagRefs);
             }
         }
@@ -413,6 +413,53 @@ public class JaxRsAnnotationScanner extends AbstractAnnotationScanner {
     // Replace with Map.entry when available (Java 9+)
     static <K, V> Entry<K, V> entryOf(K key, V value) {
         return new SimpleEntry<>(key, value);
+    }
+
+    /**
+     * A method is scanned as a sub-resource locator if it has no HTTP method annotation and either declares
+     * {@code @Path} itself or overrides a sub-resource locator. The {@code @Path} of a locator is inherited by an
+     * overriding method, which may return a more specific resource type. In that case only the overriding method is
+     * scanned, so that the sub-resource is read from its return type.
+     */
+    private boolean isSubResourceLocatorMethod(MethodInfo method, List<MethodInfo> methods) {
+        if (!isSubResourceLocatorOrOverride(method)) {
+            return false;
+        }
+
+        for (MethodInfo other : methods) {
+            if (!other.equals(method)
+                    && context.getAugmentedIndex().ancestry(other).values().contains(method)
+                    && isSubResourceLocatorOrOverride(other)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private boolean isSubResourceLocatorOrOverride(MethodInfo method) {
+        if (context.annotations().hasAnnotation(method, JaxRsConstants.PATH)) {
+            return true;
+        }
+
+        for (MethodInfo overridden : context.getAugmentedIndex().ancestry(method).values()) {
+            if (overridden != null && !overridden.equals(method)
+                    && context.annotations().hasAnnotation(overridden, JaxRsConstants.PATH)
+                    && !hasHttpMethodAnnotation(overridden)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private boolean hasHttpMethodAnnotation(MethodInfo method) {
+        for (Set<DotName> annotations : JaxRsConstants.HTTP_METHOD_ANNOTATIONS.values()) {
+            if (context.annotations().hasAnnotation(method, annotations)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
