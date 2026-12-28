@@ -21,7 +21,7 @@ class KotlinResource {
       @org.jboss.resteasy.reactive.RestQuery
       p2: String = "default", // required = false; nullable = false
       @org.jboss.resteasy.reactive.RestQuery
-      p3: String?,            // required = true; nullable = true
+      p3: String?,            // required = false; nullable = true
       @org.jboss.resteasy.reactive.RestQuery
       p4: String? = null,     // required = false; nullable = true
     ): Flow<String> {

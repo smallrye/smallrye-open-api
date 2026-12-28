@@ -505,7 +505,8 @@ public class BeanValidationScanner {
     }
 
     void nullableKotlin(AnnotationTarget target, Schema schema) {
-        if (context.annotations().hasAnnotation(target, KOTLIN_NULLABLE) && SchemaSupport.getNullable(schema) == null) {
+        if (context.getConfig().kotlinInferNullableEnable() && context.annotations().hasAnnotation(target, KOTLIN_NULLABLE)
+                && SchemaSupport.getNullable(schema) == null) {
             SchemaSupport.setNullable(schema, Boolean.TRUE);
         }
     }

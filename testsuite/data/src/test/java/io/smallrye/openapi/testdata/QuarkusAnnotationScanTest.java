@@ -34,6 +34,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.quarkus.test.junit.QuarkusTest;
 import io.smallrye.config.PropertiesConfigSource;
 import io.smallrye.config.SmallRyeConfigBuilder;
+import io.smallrye.openapi.api.SmallRyeOASConfig;
 import io.smallrye.openapi.api.SmallRyeOpenAPI;
 
 @QuarkusTest
@@ -94,6 +95,14 @@ class QuarkusAnnotationScanTest {
                 "io.smallrye.openapi.testdata.kotlin.KotlinLongValue");
         SmallRyeOpenAPI result = scan(index, config(Collections.emptyMap()));
         assertJsonEquals("components.schemas.kotlin-value-class-propname.json", result);
+    }
+
+    @Test
+    void testKotlinInferNullableDisabled() throws Exception {
+        IndexView index = index("io.smallrye.openapi.testdata.kotlin.KotlinBean",
+                "io.smallrye.openapi.testdata.kotlin.KotlinLongValue");
+        SmallRyeOpenAPI result = scan(index, config(Map.of(SmallRyeOASConfig.SMALLRYE_KOTLIN_INFER_NULLABLE_ENABLE, "false")));
+        assertJsonEquals("components.schemas.kotlin-infer-nullable-disabled.json", result);
     }
 
     @ParameterizedTest

@@ -377,6 +377,10 @@ public interface OpenApiConfig {
         return getConfigValue(SmallRyeOASConfig.SMALLRYE_YAML_ALIAS_EXPANSION_ENABLE, Boolean.class, () -> Boolean.TRUE);
     }
 
+    default boolean kotlinInferNullableEnable() {
+        return getConfigValue(SmallRyeOASConfig.SMALLRYE_KOTLIN_INFER_NULLABLE_ENABLE, Boolean.class, () -> Boolean.TRUE);
+    }
+
     default Integer getMaximumStaticFileSize() {
         return getConfigValue(SmallRyeOASConfig.MAXIMUM_STATIC_FILE_SIZE, Integer.class,
                 () -> MAXIMUM_STATIC_FILE_SIZE_DEFAULT);
