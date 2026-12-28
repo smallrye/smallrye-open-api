@@ -861,6 +861,10 @@ public abstract class AbstractParameterProcessor {
 
         setDefaultValue(localSchema, context.defaultValue);
 
+        if (context.frameworkParam != null && param.getIn() != In.PATH && !Boolean.TRUE.equals(param.getRequired())) {
+            setDefaultValue(localSchema, getImplicitPrimitiveDefault(context.targetType));
+        }
+
         if (localOnlySchemaModified(paramSchema, localSchema, modCount)) {
             Boolean nullable = SchemaSupport.getNullable(localSchema);
             localSchema.setType(null);
@@ -928,6 +932,10 @@ public abstract class AbstractParameterProcessor {
                         paramSchema,
                         paramName,
                         (target, name) -> setRequired(name, schema));
+            }
+
+            if (schema.getRequired() == null || !schema.getRequired().contains(paramName)) {
+                setDefaultValue(paramSchema, getImplicitPrimitiveDefault(paramType));
             }
 
             if (SchemaSupport.getNullable(paramSchema) == null && TypeUtil.isOptional(paramType)) {
@@ -1203,6 +1211,39 @@ public abstract class AbstractParameterProcessor {
 
     protected Set<DotName> getDefaultAnnotationNames() {
         return Collections.emptySet();
+    }
+
+    /**
+     * Whether the default value implied by the framework for a primitive parameter
+     * that is absent from a request should be set in the parameter's schema when
+     * no explicit default is given. Frameworks that guarantee such a default may
+     * override this method.
+     *
+     * @return true if implicit defaults for primitive parameters are to be used, otherwise false
+     */
+    protected boolean implicitPrimitiveDefaults() {
+        return false;
+    }
+
+    private Object getImplicitPrimitiveDefault(Type type) {
+        if (type == null || type.kind() != Type.Kind.PRIMITIVE || !implicitPrimitiveDefaults()) {
+            return null;
+        }
+
+        switch (type.asPrimitiveType().primitive()) {
+            case BOOLEAN:
+                return Boolean.FALSE;
+            case BYTE:
+            case SHORT:
+            case INT:
+            case LONG:
+                return Long.valueOf(0L);
+            case FLOAT:
+            case DOUBLE:
+                return Double.valueOf(0.0d);
+            default:
+                return null;
+        }
     }
 
     protected String getDefaultAnnotationProperty() {

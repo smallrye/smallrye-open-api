@@ -967,4 +967,80 @@ class ParameterScanTests extends IndexScannerTestBase {
 
         test("params.beanparam-same-style-not-conflated.json", ListOptions.class, ListResource.class);
     }
+
+    @Test
+    void testPrimitiveParameterDefaultsEnabled() throws IOException, JSONException {
+        class Options {
+            @jakarta.ws.rs.QueryParam("beanBool")
+            boolean beanBool;
+
+            @jakarta.ws.rs.QueryParam("beanRequired")
+            @jakarta.validation.constraints.NotNull
+            int beanRequired;
+        }
+
+        @jakarta.ws.rs.Path("/primitives/{id}")
+        class PrimitiveResource {
+            @jakarta.ws.rs.GET
+            @jakarta.ws.rs.Produces(jakarta.ws.rs.core.MediaType.TEXT_PLAIN)
+            public String get(
+                    @jakarta.ws.rs.PathParam("id") long id,
+                    @jakarta.ws.rs.QueryParam("bool") boolean bool,
+                    @jakarta.ws.rs.QueryParam("byte") byte b,
+                    @jakarta.ws.rs.QueryParam("short") short s,
+                    @jakarta.ws.rs.QueryParam("int") int i,
+                    @jakarta.ws.rs.QueryParam("long") long l,
+                    @jakarta.ws.rs.QueryParam("float") float f,
+                    @jakarta.ws.rs.QueryParam("double") double d,
+                    @jakarta.ws.rs.QueryParam("char") char c,
+                    @jakarta.ws.rs.QueryParam("wrapper") Integer wrapper,
+                    @jakarta.ws.rs.QueryParam("explicit") @jakarta.ws.rs.DefaultValue("5") int explicit,
+                    @jakarta.ws.rs.QueryParam("schemaDefault") @Schema(defaultValue = "7") int schemaDefault,
+                    @jakarta.ws.rs.QueryParam("requiredParam") @Parameter(required = true) int requiredParam,
+                    @jakarta.ws.rs.HeaderParam("X-Header") boolean header,
+                    @jakarta.ws.rs.CookieParam("cookie") double cookie,
+                    @jakarta.ws.rs.BeanParam Options options) {
+                return "ok";
+            }
+        }
+
+        test(dynamicConfig(SmallRyeOASConfig.SMALLRYE_PARAMETERS_PRIMITIVE_DEFAULTS_ENABLE, Boolean.TRUE),
+                "params.primitive-defaults-enabled.json", Options.class, PrimitiveResource.class);
+    }
+
+    @Test
+    void testPrimitiveParameterDefaultsDisabledByDefault() throws IOException, JSONException {
+        @jakarta.ws.rs.Path("/primitives")
+        class PrimitiveResource {
+            @jakarta.ws.rs.GET
+            @jakarta.ws.rs.Produces(jakarta.ws.rs.core.MediaType.TEXT_PLAIN)
+            public String get(@jakarta.ws.rs.QueryParam("bool") boolean bool,
+                    @jakarta.ws.rs.QueryParam("int") int i) {
+                return "ok";
+            }
+        }
+
+        test("params.primitive-defaults-disabled.json", PrimitiveResource.class);
+    }
+
+    @Test
+    void testPrimitiveFormParameterDefaultsEnabled() throws IOException, JSONException {
+        @jakarta.ws.rs.Path("/primitive-forms")
+        class FormResource {
+            @jakarta.ws.rs.POST
+            @jakarta.ws.rs.Consumes(jakarta.ws.rs.core.MediaType.APPLICATION_FORM_URLENCODED)
+            @jakarta.ws.rs.Produces(jakarta.ws.rs.core.MediaType.TEXT_PLAIN)
+            public String post(
+                    @jakarta.ws.rs.FormParam("flag") boolean flag,
+                    @jakarta.ws.rs.FormParam("count") int count,
+                    @jakarta.ws.rs.FormParam("explicit") @jakarta.ws.rs.DefaultValue("3") int explicit,
+                    @jakarta.ws.rs.FormParam("required") @jakarta.validation.constraints.NotNull int required,
+                    @jakarta.ws.rs.FormParam("wrapper") Integer wrapper) {
+                return "ok";
+            }
+        }
+
+        test(dynamicConfig(SmallRyeOASConfig.SMALLRYE_PARAMETERS_PRIMITIVE_DEFAULTS_ENABLE, Boolean.TRUE),
+                "params.primitive-defaults-form.json", FormResource.class);
+    }
 }

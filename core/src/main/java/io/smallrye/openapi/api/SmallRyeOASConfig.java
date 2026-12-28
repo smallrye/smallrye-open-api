@@ -28,6 +28,7 @@ public final class SmallRyeOASConfig {
     private static final String SUFFIX_REMOVE_UNUSED_TAGS_ENABLE = "remove-unused-tags.enable";
     private static final String SUFFIX_MERGE_SCHEMA_EXAMPLES = "merge-schema-examples";
     private static final String SUFFIX_SORTED_PARAMETERS_ENABLE = "sorted-parameters.enable";
+    private static final String SUFFIX_PARAMETERS_PRIMITIVE_DEFAULTS_ENABLE = "parameters.primitive-defaults.enable";
     private static final String SUFFIX_GENERIC_RESPONSE_USE_DEFAULT = "generic-response-use-default";
     private static final String SUFFIX_YAML_ALIAS_EXPANSION_ENABLE = "yaml-alias-expansion.enable";
     private static final String SMALLRYE_PREFIX = OASConfig.EXTENSIONS_PREFIX + VENDOR_NAME;
@@ -65,6 +66,9 @@ public final class SmallRyeOASConfig {
     public static final String SMALLRYE_MERGE_SCHEMA_EXAMPLES = SMALLRYE_PREFIX + SUFFIX_MERGE_SCHEMA_EXAMPLES;
 
     public static final String SMALLRYE_SORTED_PARAMETERS_ENABLE = SMALLRYE_PREFIX + SUFFIX_SORTED_PARAMETERS_ENABLE;
+
+    public static final String SMALLRYE_PARAMETERS_PRIMITIVE_DEFAULTS_ENABLE = SMALLRYE_PREFIX
+            + SUFFIX_PARAMETERS_PRIMITIVE_DEFAULTS_ENABLE;
 
     public static final String SMALLRYE_GENERIC_RESPONSE_USE_DEFAULT = SMALLRYE_PREFIX
             + SUFFIX_GENERIC_RESPONSE_USE_DEFAULT;

@@ -151,6 +151,15 @@ mp.openapi.extensions.smallrye.sorted-parameters.enable
 ----
 Set this boolean value to enable or disable the sorting of parameter array entries during annotation scanning. When enabled (set to `true`), parameters will be order either by their order within a `@Parameters` annotation on an operation method or (in the absence of that annotation) by their `$ref`, `in`, and `name` attributes. When disabled (set to `false`), parameters will be in the order they are encountered in the Java code. Within a class, fields are encountered before methods and constructors, each in declaration order. If not set, it will default to `true`.
 
+[#parameters-primitive-defaults]
+==== Primitive Parameter Defaults
+
+[source%nowrap]
+----
+mp.openapi.extensions.smallrye.parameters.primitive-defaults.enable
+----
+Set this boolean value to `true` to set the schema `default` of Jakarta REST parameters (`@QueryParam`, `@HeaderParam`, `@CookieParam`, `@MatrixParam`, and `@FormParam`) declared with a Java primitive type when no `@DefaultValue` or schema `default` is present. The value used is the Java default for the primitive type (`false` for `boolean`, `0` for numeric types), as described by the `@DefaultValue` javadoc. Path parameters, `char` parameters, and parameters or form properties known to be required (e.g. `@Parameter(required = true)` or `@NotNull`) are not affected. To avoid a default for a specific parameter, mark it as required, or provide a value using `@DefaultValue` or `@Schema(defaultValue = "...")`. If not set, it will default to `false`.
+
 [#generic-response-use-default]
 ==== Generic Responses use `default` code
 

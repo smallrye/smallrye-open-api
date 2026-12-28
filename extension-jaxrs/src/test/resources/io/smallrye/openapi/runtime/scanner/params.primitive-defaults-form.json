@@ -1,0 +1,56 @@
+{
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/primitive-forms" : {
+      "post" : {
+        "requestBody" : {
+          "content" : {
+            "application/x-www-form-urlencoded" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "flag" : {
+                    "type" : "boolean",
+                    "default" : false
+                  },
+                  "count" : {
+                    "type" : "integer",
+                    "format" : "int32",
+                    "default" : 0
+                  },
+                  "explicit" : {
+                    "type" : "integer",
+                    "format" : "int32",
+                    "default" : 3
+                  },
+                  "required" : {
+                    "type" : "integer",
+                    "format" : "int32"
+                  },
+                  "wrapper" : {
+                    "type" : "integer",
+                    "format" : "int32"
+                  }
+                },
+                "required" : [ "required" ]
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/plain" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
