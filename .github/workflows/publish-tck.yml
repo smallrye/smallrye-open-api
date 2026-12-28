@@ -43,7 +43,7 @@ jobs:
         name: set up jdk
         with:
           distribution: 'temurin'
-          java-version: 21
+          java-version: 25
 
       - name: build with maven
         run: mvn -B -pl 'testsuite/tck' -am install -DskipTests
