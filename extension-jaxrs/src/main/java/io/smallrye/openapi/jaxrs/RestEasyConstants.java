@@ -50,6 +50,8 @@ public class RestEasyConstants {
             .createSimple("org.jboss.resteasy.reactive.RestMatrix");
     public static final DotName REACTIVE_REST_RESPONSE = DotName
             .createSimple("org.jboss.resteasy.reactive.RestResponse");
+    public static final DotName REACTIVE_RESPONSE_STATUS = DotName
+            .createSimple("org.jboss.resteasy.reactive.ResponseStatus");
 
     // RestEasy reactive multi-part form annotations
     public static final DotName REACTIVE_MULTIPART_FORM = DotName

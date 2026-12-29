@@ -47,6 +47,7 @@ import io.smallrye.openapi.runtime.scanner.dataobject.TypeResolver;
 import io.smallrye.openapi.runtime.scanner.spi.AbstractAnnotationScanner;
 import io.smallrye.openapi.runtime.scanner.spi.AnnotationScannerContext;
 import io.smallrye.openapi.runtime.util.ModelUtil;
+import io.smallrye.openapi.runtime.util.TypeUtil;
 
 /**
  * Scanner that scan Jax-Rs entry points.
@@ -92,17 +93,42 @@ public class JaxRsAnnotationScanner extends AbstractAnnotationScanner {
     }
 
     /**
-     * Jakarta REST specifies that a resource method returning void results in a
-     * 204 (No Content) response, including for POST. Asynchronous (suspended)
-     * methods are excluded since the response is supplied by the AsyncResponse.
+     * RESTEasy Reactive may declare the status explicitly on a resource method.
+     * Otherwise, Jakarta REST specifies that a resource method returning void
+     * results in a 204 (No Content) response, including for POST.
+     * Asynchronous (suspended) methods are excluded from the void POST rule
+     * since the response is supplied by the AsyncResponse.
      */
     @Override
     public int getDefaultStatus(final MethodInfo method) {
+        AnnotationInstance responseStatus = context.annotations().getAnnotation(method,
+                RestEasyConstants.REACTIVE_RESPONSE_STATUS);
+
+        if (responseStatus != null) {
+            Type returnType = hasKotlinContinuation(method)
+                    ? getKotlinContinuationArgument(context, method)
+                    : context.getResourceTypeResolver().resolve(method.returnType());
+
+            if (!hasDynamicResponseStatus(returnType)) {
+                return responseStatus.value().asInt();
+            }
+        }
+
         if (isVoidResponse(method) && isPostMethod(method) && !isAsyncResponse(method)) {
             return 204;
         }
 
         return super.getDefaultStatus(method);
+    }
+
+    private boolean hasDynamicResponseStatus(Type type) {
+        if (JaxRsConstants.RESPONSE.contains(type.name()) || RestEasyConstants.REACTIVE_REST_RESPONSE.equals(type.name())) {
+            return true;
+        }
+
+        // A reactive wrapper may contain a response that supplies its own status.
+        return type.kind() == Type.Kind.PARAMETERIZED_TYPE && TypeUtil.isWrappedType(type)
+                && hasDynamicResponseStatus(TypeUtil.unwrapType(type));
     }
 
     /**
