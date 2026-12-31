@@ -56,6 +56,7 @@ public class SmallRyeOpenAPI {
         JACKSON3("Jackson 3.x"),
         JACKSON2("Jackson 2.x"),
         JAKARTA_JSON("Jakarta JSON"),
+        JJQ("jjq"),
         AUTO(null);
 
         private final String title;
@@ -69,11 +70,11 @@ public class SmallRyeOpenAPI {
         }
 
         public static List<JsonProvider> providers() {
-            return List.of(JACKSON3, JACKSON2, JAKARTA_JSON);
+            return List.of(JACKSON3, JACKSON2, JAKARTA_JSON, JJQ);
         }
 
         public static List<String> providerNames() {
-            return List.of(JACKSON3.title, JACKSON2.title, JAKARTA_JSON.title);
+            return List.of(JACKSON3.title, JACKSON2.title, JAKARTA_JSON.title, JJQ.title);
         }
     }
 
